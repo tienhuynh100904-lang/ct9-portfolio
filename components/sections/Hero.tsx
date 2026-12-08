@@ -306,14 +306,14 @@ function Portrait({ mx, my }: { mx: MotionValue<number>; my: MotionValue<number>
       </div>
 
       {/* Cut-out portrait pops out above the card */}
-      <motion.div style={{ x: imgX, y: imgY }} className="absolute inset-x-[5%] bottom-0 top-0">
-        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_78%,transparent_99%)]">
+      <motion.div style={{ x: imgX, y: imgY }} className="absolute inset-x-[-6%] bottom-0 top-0">
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_82%,transparent_99%)]">
           <Image
-            src="/images/avatar.webp"
+            src="/images/avatar-hero.webp"
             alt={t(profile.name)}
             fill
             preload
-            sizes="(min-width: 1024px) 440px, 360px"
+            sizes="(min-width: 1024px) 520px, 400px"
             className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
           />
         </div>

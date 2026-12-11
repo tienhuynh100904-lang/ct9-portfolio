@@ -14,7 +14,7 @@ const NOISE =
 export function Grain() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90] overflow-hidden opacity-[0.045]">
-      <div className="animate-grain absolute -inset-[50%]" style={{ backgroundImage: NOISE }} />
+      <div className="absolute inset-0" style={{ backgroundImage: NOISE }} />
     </div>
   );
 }

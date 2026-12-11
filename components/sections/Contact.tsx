@@ -18,7 +18,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden pb-16 pt-20 md:pb-24 md:pt-28 lg:pb-28 lg:pt-40">
-      <div aria-hidden="true" className="absolute bottom-0 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 translate-y-1/2 rounded-full bg-volt/[0.12] blur-[140px]" />
+      <div aria-hidden="true" className="absolute bottom-0 left-1/2 -z-10 h-[760px] w-[1200px] -translate-x-1/2 translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(200,255,46,0.12),transparent)]" />
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionLabel index="06" label={t(ui.contactLabel)} />
 

@@ -4,7 +4,6 @@ import { ArrowDown, ArrowRight, Download, Trophy } from "lucide-react";
 import {
   AnimatePresence,
   motion,
-  useMotionTemplate,
   useMotionValue,
   useScroll,
   useSpring,
@@ -45,7 +44,6 @@ export function Hero() {
   const smy = useSpring(my, { stiffness: 70, damping: 20 });
   const glowX = useSpring(useMotionValue(-1000), { stiffness: 90, damping: 22 });
   const glowY = useSpring(useMotionValue(-1000), { stiffness: 90, damping: 22 });
-  const glow = useMotionTemplate`radial-gradient(520px circle at ${glowX}px ${glowY}px, rgba(200,255,46,0.10), transparent 65%)`;
 
   const onMove = (e: PointerEvent<HTMLElement>) => {
     const r = ref.current?.getBoundingClientRect();
@@ -66,12 +64,18 @@ export function Hero() {
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 md:pb-20 lg:pb-24 lg:pt-24"
     >
       {/* Background layers */}
-      <div className="absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_78%)]">
+      <div className="absolute inset-0 -z-10">
         <HeroCanvas />
       </div>
-      <motion.div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: glow }} />
-      <div aria-hidden="true" className="absolute -left-40 top-1/4 -z-10 size-[520px] rounded-full bg-volt/[0.07] blur-[120px]" />
-      <div aria-hidden="true" className="absolute -right-40 bottom-0 -z-10 size-[480px] rounded-full bg-[#7c8cff]/[0.07] blur-[120px]" />
+      {/* Cursor glow: a fixed-size element moved by transform, so no full-section repaint per frame. */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 -z-10 -ml-[340px] -mt-[340px] size-[680px] rounded-full will-change-transform"
+        style={{ x: glowX, y: glowY, background: "radial-gradient(closest-side, rgba(200,255,46,0.10), transparent)" }}
+      />
+      {/* Colour pools: plain gradients instead of blur-[120px] (large CSS blurs are costly to rasterise). */}
+      <div aria-hidden="true" className="absolute -left-72 top-1/4 -z-10 size-[760px] rounded-full bg-[radial-gradient(closest-side,rgba(200,255,46,0.08),transparent)]" />
+      <div aria-hidden="true" className="absolute -bottom-48 -right-72 -z-10 size-[720px] rounded-full bg-[radial-gradient(closest-side,rgba(124,140,255,0.08),transparent)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-ink" />
 
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 md:grid-cols-[1.15fr_0.85fr] md:gap-6 md:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-8">
@@ -299,7 +303,7 @@ function Portrait({ mx, my }: { mx: MotionValue<number>; my: MotionValue<number>
       {/* Card behind the cut-out */}
       <div className="absolute inset-x-[5%] bottom-0 top-[20%] overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-b from-surface-2 via-surface to-ink-2 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
         <div className="bg-grid absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
-        <div className="absolute -bottom-24 left-1/2 size-[90%] -translate-x-1/2 rounded-full bg-volt/25 blur-[90px]" />
+        <div className="absolute -bottom-32 left-1/2 size-[120%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(200,255,46,0.22),transparent)]" />
         <span className="text-outline absolute -right-3 top-3 select-none font-display text-[5rem] font-bold leading-none opacity-70 sm:text-[6rem] lg:text-[7.5rem]">
           {profile.brand}
         </span>
@@ -361,7 +365,7 @@ function FloatBadge({
   return (
     <motion.div style={{ x, y }} className={cn("absolute z-10", className)}>
       <div
-        className="glass animate-float flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium sm:gap-2 sm:rounded-2xl sm:px-3 sm:py-2 sm:text-sm text-fg shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)]"
+        className="glass animate-float flex [-webkit-backdrop-filter:none] [backdrop-filter:none] bg-[rgb(18_18_23/0.88)]items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium sm:gap-2 sm:rounded-2xl sm:px-3 sm:py-2 sm:text-sm text-fg shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)]"
         style={{ animationDelay: `${delay}s` }}
       >
         {children}
